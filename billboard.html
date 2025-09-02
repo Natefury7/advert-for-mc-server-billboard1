@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cyberpunk Rotating Billboard</title>
+  <style>
+    body {
+      margin: 0;
+      background: #0b0f17;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .billboard {
+      width: 80%;
+      height: 50%;
+      background: black;
+      border-radius: 12px;
+      color: #00ffc6;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-transform: uppercase;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 
+        0 0 20px #00ffc6,
+        0 0 40px #ff2bd6,
+        0 0 60px #ffe066;
+    }
+    .billboard::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 2px solid #00ffc6;
+      border-radius: inherit;
+      box-shadow: 0 0 15px #00ffc6, 0 0 30px #ff2bd6;
+      animation: flicker 2s infinite;
+    }
+    .billboard::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,0.05) 0 2px,
+        transparent 2px 4px
+      );
+      pointer-events: none;
+    }
+    @keyframes flicker {
+      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+      20%, 22%, 24%, 55% { opacity: 0.2; }
+    }
+    .ad-text {
+      z-index: 1;
+      animation: fadeIn 1s ease-in-out;
+      text-align: center;
+      padding: 0 10px;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="billboard">
+    <div class="ad-text" id="ad">Night City Ads</div>
+  </div>
+
+  <script>
+    const ads = [
+      "🍜 Arasaka Ramen — Only 9.99 ¥en!",
+      "⚡ Militech Cyberware — Upgrade Today!",
+      "💊 BoostMax Energy — Feel the Power!",
+      "🎵 Radio Night City — 24/7 Synthwave!",
+      "🚀 Orbital Air — Fly Beyond the Sky!"
+    ];
+
+    let index = 0;
+    const adElement = document.getElementById("ad");
+
+    function rotateAd() {
+      index = (index + 1) % ads.length;
+      adElement.textContent = ads[index];
+      adElement.style.animation = "none";
+      void adElement.offsetWidth; // restart animation
+      adElement.style.animation = "fadeIn 1s ease-in-out";
+    }
+
+    setInterval(rotateAd, 4000); // change ad every 4s
+  </script>
+</body>
+</html>
